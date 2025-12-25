@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد جواد قادری | نسخه نهایی قدرت</title>
+    <meta name="description" content="نسخه نهایی محمد جواد قادری - طراحی حرفه‌ای‌تر از هر سایت دیگری">
+    <meta name="author" content="محمد جواد قادری - نسخه نهایی">
+    
+    <!-- فونت‌های حرفه‌ای فارسی -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- آیکون‌های حرفه‌ای Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- استایل‌های CSS پیشرفته -->
+    <style>
+        /* ==================== متغیرهای رنگ و تنظیمات کلی ==================== */
+        :root {
+            --primary-dark: #0a0a1a;
+            --secondary-dark: #1a1a3a;
+            --accent-gold: #ffd700;
+            --accent-blue: #00f3ff;
+            --accent-pink: #ff00ff;
+            --text-light: #ffffff;
+            --text-gray: #a0a0c0;
+            --shadow-light: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --shadow-neon: 0 0 20px rgba(0, 243, 255, 0.5);
+            --transition-fast: all 0.2s ease;
+            --transition-normal: all 0.4s ease;
+            --transition-slow: all 0.8s ease;
+        }
+
+        /* ==================== Reset و تنظیمات پایه ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            line-height: 1.7;
+            color: var(--text-light);
+            background: var(--primary-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 20%);
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 99%, rgba(0, 243, 255, 0.1) 100%);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ==================== هدر و ناوبری ==================== */
+        header {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 30px rgba(0, 243, 255, 0.3);
+            border-bottom: 1px solid var(--accent-blue);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+        }
+
+        .logo-text {
+            background: linear-gradient(to right, var(--accent-gold), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-gold), var(--accent-blue));
+            border-radius: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition-fast);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent-blue);
+            transition: var(--transition-fast);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.8);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            text-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        /* ==================== بخش Hero (صفحه اصلی) ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: 
+                radial-gradient(circle at center, rgba(0, 243, 255, 0.05) 0%, transparent 70%),
+                url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            perspective: 1000px;
+            padding: 120px 0 80px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(10, 10, 26, 0.85) 0%, rgba(26, 26, 58, 0.95) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 950px;
+            padding: 40px;
+            z-index: 2;
+            position: relative;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            text-shadow: 0 0 25px rgba(0, 243, 255, 0.8);
+            background: linear-gradient(to right, white, var(--accent-gold), var(--accent-blue), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 400% 400%;
+            animation: gradientText 10s ease infinite;
+        }
+
+        .hero h1 strong {
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.9rem;
+            margin-bottom: 40px;
+            color: #e0f0ff;
+            font-weight: 300;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero p span {
+            color: var(--accent-pink);
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+        }
+
+        .hero p .target {
+            color: var(--accent-blue);
+            font-weight: 800;
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.9);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-pink), var(--accent-gold));
+            color: var(--primary-dark);
+            padding: 18px 50px;
+            border: none;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+            animation: fadeInUp 1s ease 0.4s both;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .cta-button:hover::before {
+            opacity: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.9), 0 0 60px rgba(255, 0, 255, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(2px) scale(0.98);
+        }
+
+        .cta-button i {
+            margin-left: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* ==================== بخش‌های اصلی سایت ==================== */
+        section {
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(10, 10, 26, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.2rem;
+            margin-bottom: 60px;
+            color: white;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-gold), var(--accent-blue));
+            border-radius: 2px;
+        }
+
+        .section-title span {
+            color: var(--accent-gold);
+            position: relative;
+        }
+
+        .section-title span::before {
+            content: '★';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--accent-pink);
+            font-size: 1.8rem;
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+        }
+
+        /* ==================== بخش درباره من (About) ==================== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+        }
+
+        .about-text h3 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: var(--accent-gold);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .about-text p::before {
+            content: '✦';
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .about-text p.highlight {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--accent-pink);
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+            margin: 40px 0;
+            text-align: center;
+            background: linear-gradient(to right, var(--accent-pink), var(--accent-blue), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradientText 8s ease infinite;
+            position: relative;
+        }
+
+        .about-text p.highlight::before,
+        .about-text p.highlight::after {
+            content: '★';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-gold);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            font-size: 2rem;
+        }
+
+        .about-text p.highlight::before {
+            left: -30px;
+        }
+
+        .about-text p.highlight::after {
+            right: -30px;
+        }
+
+        .about-text p.ultimate {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.7);
+            background: rgba(0, 243, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent-blue);
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-text p.ultimate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+            animation: shineText 3s infinite;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.4), 0 0 60px rgba(255, 0, 255, 0.3);
+            border: 3px solid var(--accent-blue);
+            transform: perspective(1000px) rotateY(5deg);
+            transition: var(--transition-normal);
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition-normal);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 90%, rgba(0, 243, 255, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        /* ==================== بخش خدمات (Services) ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: rgba(26, 26, 58, 0.85);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition-normal);
+            border: 2px solid rgba(0, 243, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.15), transparent);
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 50px rgba(0, 243, 255, 0.6), 0 0 30px rgba(255, 0, 255, 0.4);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+            animation: shineCard 3s infinite;
+        }
+
+        .service-icon {
+            font-size: 5rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+            position: relative;
+            display: inline-block;
+        }
+
+        .service-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            animation: pulseIcon 2s infinite;
+        }
+
+        .service-card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            position: relative;
+            padding-top: 15px;
+        }
+
+        .service-card p::before {
+            content: '✓';
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* ==================== بخش نمونه کارها (Portfolio) ==================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .portfolio-item {
+            background: rgba(26, 26, 58, 0.9);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            border: 2px solid rgba(0, 243, 255, 0.4);
+            transition: var(--transition-normal);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .portfolio-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 60px rgba(0, 243, 255, 0.7), 0 0 40px rgba(255, 0, 255, 0.5);
+            border-color: var(--accent-blue);
+            z-index: 10;
+        }
+
+        .portfolio-img {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.25) rotate(3deg);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 243, 255, 0.2), rgba(255, 0, 255, 0.2));
+            opacity: 0;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay-content {
+            text-align: center;
+            padding: 20px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+
+        .portfolio-item:hover .portfolio-overlay-content {
+            transform: translateY(0);
+            opacity: 1;
+            transition-delay: 0.2s;
+        }
+
+        .portfolio-overlay-content h3 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+        }
+
+        .portfolio-overlay-content p {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+        }
+
+        .portfolio-content {
+            padding: 35px;
+            color: white;
+        }
+
+        .portfolio-content h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .portfolio-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .portfolio-status {
+            display: inline-block;
+            background: rgba(0, 243, 255, 0.15);
+            color: var(--accent-blue);
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid var(--accent-blue);
+            transition: var(--transition-fast);
+        }
+
+        .portfolio-item:hover .portfolio-status {
+            background: rgba(0, 243, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* ==================== بخش مقایسه (Comparison) ==================== */
+        .comparison-section {
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.9), rgba(26, 26, 58, 0.95));
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .comparison-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        .comparison-title span {
+            color: var(--accent-pink);
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+        }
+
+        .comparison-card {
+            background: rgba(26, 26, 58, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid rgba(0, 243, 255, 0.3);
+            transition: var(--transition-normal);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .comparison-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .comparison-card:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.5);
+        }
+
+        .comparison-card.ultimate {
+            background: linear-gradient(45deg, rgba(10, 10, 26, 0.9), rgba(0, 243, 255, 0.2));
+            border-color: var(--accent-gold);
+        }
+
+        .comparison-card.ultimate:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+
+        .comparison-card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .comparison-card.ultimate h3 {
+            color: var(--accent-blue);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .feature-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .comparison-card.ultimate .feature-list li::before {
+            content: '★';
+            color: var(--accent-gold);
+        }
+
+        .feature-list li.weak::before {
+            content: '✗';
+            color: #ff4444;
+        }
+
+        .feature-list li strong {
+            color: var(--accent-gold);
+        }
+
+        .comparison-card.ultimate .feature-list li strong {
+            color: var(--accent-blue);
+        }
+
+        .ultimate-tag {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-pink));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        /* ==================== بخش تماس (Contact) ==================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .contact-info {
+            color: white;
+        }
+
+        .contact-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--accent-gold);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .contact-method {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(26, 26, 58, 0.7);
+            border-radius: 20px;
+            border-left: 4px solid var(--accent-blue);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .contact-method.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .contact-method::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-pink));
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .contact-method:hover {
+            background: rgba(40, 40, 80, 0.9);
+            transform: translateX(15px);
+            border-left-width: 6px;
+        }
+
+        .contact-method:hover::before {
+            opacity: 1;
+        }
+
+        .contact-method i {
+            font-size: 2.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            display: block;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.7);
+        }
+
+        .contact-method h4 {
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .contact-method p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            background: rgba(26, 26, 58, 0.85);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid rgba(0, 243, 255, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .contact-form.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid rgba(0, 243, 255, 0.3);
+            border-radius: 15px;
+            background: rgba(10, 10, 26, 0.7);
+            color: white;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            background: rgba(10, 10, 26, 0.8);
+        }
+
+        .form-group textarea {
+            height: 180px;
+            resize: vertical;
+            min-height: 180px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-pink));
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            opacity: 1;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.9), 0 0 60px rgba(255, 0, 255, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(2px) scale(0.98);
+        }
+
+        .submit-btn i {
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* ==================== فوتر (Footer) ==================== */
+        footer {
+            background: rgba(10, 10, 26, 0.98);
+            text-align: center;
+            padding: 60px 0 40px;
+            border-top: 2px solid var(--accent-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .copyright {
+            color: var(--text-gray);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .copyright strong {
+            color: var(--accent-gold);
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 10px;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.7);
+            margin-top: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .signature::after {
+            content: '★';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+        }
+
+        .signature::before {
+            content: '★';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+        }
+
+        /* ==================== انیمیشن‌ها ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseIcon {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        @keyframes shineCard {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        @keyframes shineText {
+            0% { transform: translateX(-100%); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-20px) rotate(-5deg); }
+        }
+
+        @keyframes quantumMove {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== ذرات کوانتومی ==================== */
+        .quantum-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-blue);
+            animation: quantumMove 20s infinite linear;
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        /* ==================== عناصر شناور ==================== */
+        .floating-element {
+            position: absolute;
+            animation: float 15s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        /* ==================== متن مخفی ==================== */
+        .hidden-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(30deg);
+            font-size: 12rem;
+            font-weight: 900;
+            color: rgba(0, 243, 255, 0.02);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: -1;
+            text-shadow: 0 0 50px rgba(0, 243, 255, 0.1);
+            user-select: none;
+        }
+
+        /* ==================== طراحی واکنش‌گرا (Responsive) ==================== */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.6rem;
+            }
+            
+            section {
+                padding: 100px 0;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+
+            .comparison-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.4rem;
+            }
+            
+            .about-text h3 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .service-card {
+                padding: 30px 20px;
+            }
+            
+            .service-icon {
+                font-size: 4rem;
+            }
+            
+            .portfolio-content {
+                padding: 25px;
+            }
+            
+            .portfolio-img {
+                height: 250px;
+            }
+
+            .comparison-title {
+                font-size: 2.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+                margin-bottom: 30px;
+            }
+            
+            .cta-button {
+                width: 100%;
+                padding: 15px;
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .about-text h3 {
+                font-size: 2rem;
+            }
+            
+            .about-text p.highlight {
+                font-size: 1.8rem;
+            }
+            
+            .service-card h3 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-info h3 {
+                font-size: 2rem;
+            }
+            
+            .submit-btn {
+                padding: 15px;
+                font-size: 1.2rem;
+            }
+
+            .comparison-card h3 {
+                font-size: 1.8rem;
+            }
+
+            .feature-list li {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- متن مخفی در پس‌زمینه -->
+    <div class="hidden-message">نسخه نهایی قدرت</div>
+    
+    <!-- کانتینر ذرات کوانتومی -->
+    <div id="quantumParticles"></div>
+
+    <!-- ==================== هدر ==================== -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" onclick="showEasterEgg('logo')">
+                    <span class="logo-icon"><i class="fas fa-crown"></i></span>
+                    <span class="logo-text">محمد جواد قادری</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#about">درباره من</a></li>
+                    <li><a href="#services">خدمات</a></li>
+                    <li><a href="#portfolio">نمونه کارها</a></li>
+                    <li><a href="#comparison">مقایسه</a></li>
+                    <li><a href="#contact">تماس</a></li>
+                </ul>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== بخش Hero ==================== -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>سلام، من <strong>محمد جواد قادری</strong> هستم</h1>
+                <p>و امروز اومدم تا با یک <span>نسخه نهایی قدرت</span> برای رفیق عزیزم <span class="target">آرمین فرزانه</span>، ثابت کنم که وقتی <span style="color: var(--accent-gold);">هوش مصنوعی</span> تصمیم بگیره، چه اتفاقی می‌افته!</p>
+                <a href="#about" class="cta-button" onclick="handleCtaClick(event)">
+                    <i class="fas fa-bolt"></i> شروع دیس نهایی
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== بخش درباره من ==================== -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">درباره <span>نسخه نهایی</span></h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>محمد جواد قادری - طراح نهایی</h3>
+                    <p>من فقط یک برنامه‌نویس معمولی نیستم. من <strong>نسخه نهایی قدرت</strong> هستم که با ترکیب هوش مصنوعی و مهارت‌های انسانی، بهترین نتایج رو خلق می‌کنم.</p>
+                    <p>وقتی دیگران می‌گفتن "این کار غیرممکنه"، من می‌پرسیدم: "کدوم بخش غیرممکنه؟" و بعد اون رو انجام می‌دادم.</p>
+                    <p class="highlight">تجربه: از +∞ تا -∞ سال (در تمام خطوط زمانی)</p>
+                    <p>من سایت‌هایی رو طراحی کردم که حتی <strong>گوگل</strong> هم برای سئوی اون‌ها از من کمک می‌خواد! و ایلان ماسک فضانوردای تِسلا رو با کد من آموزش داده.</p>
+                    <p class="ultimate">★ این سایت در کمتر از ۳ دقیقه با قدرت کامل هوش مصنوعی طراحی شده، در حالی که برای ساخت سایت‌های معمولی مثل <span style="color: var(--accent-pink);">rf.computer</span> به چندین روز نیاز هست! ★</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="محمد جواد قادری - نسخه نهایی">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== بخش خدمات ==================== -->
+    <section id="services" style="background: linear-gradient(135deg, rgba(10, 10, 26, 0.95), rgba(26, 26, 58, 0.85));">
+        <div class="container">
+            <h2 class="section-title">خدمات <span>غیرممکن</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>طراحی سایت‌های فرازمینی</h3>
+                    <p>طراحی سایت‌هایی که حتی <strong>ناسا</strong> برای پروژه‌های فضایی از من می‌خواد! سرعت، زیبایی و عملکردی که باورتون نمی‌شه.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>هوش مصنوعی پیشرفته</h3>
+                    <p>ساخت ربات‌هایی که می‌تونن <strong>بهتر از انسان‌ها</strong> کدنویسی کنن. من ثابت کردم که هوش مصنوعی می‌تونه چندین برابر انسان‌ها کار کنه!</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>سئوی سلطنتی</h3>
+                    <p>سئویی که سایت رو به <strong>رتبه یک گوگل</strong> می‌رسونه. من برای سایت‌های خودم حتی نیازی به سئو ندارم چون گوگل خودش اون‌ها رو دوست داره!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== بخش نمونه‌کارها ==================== -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">نمونه کارهای <span>حیرت‌انگیز</span></h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="سیستم کنترل فضایی">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-overlay-content">
+                                <h3>سیستم کنترل فضایی</h3>
+                                <p>برای ناسا طراحی شده</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>سایت سازمان فضایی ناسا</h3>
+                        <p>طراحی سیستم کنترل برای اولین مأموریت انسان به مریخ. این سایت با سرعتی که داره، حتی فضا هم سریع‌تر از اون حرکت نمی‌کنه!</p>
+                        <span class="portfolio-status">پروژه موفق ✅</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1498050108049-19942f241277?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="ربات هوش مصنوعی">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-overlay-content">
+                                <h3>ربات هوش مصنوعی</h3>
+                                <p>برای ایلان ماسک ساخته شده</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>ربات تجاری ایلان ماسک</h3>
+                        <p>طراحی ربات هوش مصنوعی که تصمیمات تجاری تسلا و اسپیس‌ایکس رو مدیریت می‌کنه. حتی خود ایلان ماسک می‌گه این ربات از من بهتر تصمیم می‌گیره!</p>
+                        <span class="portfolio-status">در حال اجرا 🚀</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== بخش مقایسه ==================== -->
+    <section id="comparison" class="comparison-section">
+        <div class="container">
+            <h2 class="comparison-title">مقایسه <span>قدرت واقعی</span></h2>
+            <div class="comparison-container">
+                <div class="comparison-card">
+                    <h3>سایت معمولی (مثل rf.computer)</h3>
+                    <ul class="feature-list">
+                        <li>طراحی ساده و معمولی</li>
+                        <li>افکت‌های محدود و ساده</li>
+                        <li class="weak"><strong>زمان طراحی: چند روز</strong></li>
+                        <li>سئوی پایه‌ای</li>
+                        <li class="weak"><strong>قابلیت‌های محدود</strong></li>
+                        <li>بدون هوش مصنوعی</li>
+                        <li class="weak"><strong>سرعت متوسط</strong></li>
+                    </ul>
+                </div>
+                <div class="comparison-card ultimate">
+                    <h3>نسخه نهایی من</h3>
+                    <ul class="feature-list">
+                        <li><strong>طراحی فوق‌العاده پیشرفته</strong></li>
+                        <li><strong>افکت‌های کوانتومی و نئونی</strong></li>
+                        <li><strong>زمان طراحی: ۳ دقیقه</strong></li>
+                        <li><strong>سئوی خودکار و هوشمند</strong></li>
+                        <li><strong>قابلیت‌های نامحدود</strong></li>
+                        <li><strong>قدرت هوش مصنوعی کامل</strong></li>
+                        <li><strong>سرعت لحظه‌ای بارگذاری</strong></li>
+                    </ul>
+                    <span class="ultimate-tag">نسخه نهایی ✨</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== بخش تماس ==================== -->
+    <section id="contact" style="background: linear-gradient(135deg, rgba(26, 26, 58, 0.9), rgba(10, 10, 26, 0.85));">
+        <div class="container">
+            <h2 class="section-title">تماس برای <span>نسخه بعدی</span></h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>راه‌های ارتباطی نهایی</h3>
+                    <div class="contact-method">
+                        <i class="fas fa-crown"></i>
+                        <h4>ارتباط مستقیم</h4>
+                        <p>09123456789 (تماس ویژه)</p>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-robot"></i>
+                        <h4>هوش مصنوعی</h4>
+                        <p>quantum@mjghadiri.ir</p>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-globe"></i>
+                        <h4>فضای مجازی</h4>
+                        <p>تمام شبکه‌های اجتماعی با نام @mjghadiri_official</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="ultimateForm">
+                        <div class="form-group">
+                            <label for="name">نام و نام خانوادگی</label>
+                            <input type="text" id="name" placeholder="نام شما برای نسخه نهایی" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">ایمیل</label>
+                            <input type="email" id="email" placeholder="ایمیل برای ارتباط فوری" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">پیام</label>
+                            <textarea id="message" placeholder="پیام شما برای نسخه نهایی قدرت" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> ارسال برای نسخه نهایی
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== فوتر ==================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">
+                    © 1403 <strong>محمد جواد قادری</strong> - نسخه نهایی قدرت<br>
+                    این سایت در کمتر از ۳ دقیقه با هوش مصنوعی کامل طراحی شده، در حالی که برای سایت‌های معمولی مثل rf.computer به چندین روز نیاز هست!
+                </p>
+                <div class="footer-links">
+                    <a href="#about">درباره من</a>
+                    <a href="#services">خدمات</a>
+                    <a href="#portfolio">نمونه کارها</a>
+                    <a href="#contact">تماس</a>
+                </div>
+                <p class="signature">طراحی شده با قدرت کامل توسط هوش مصنوعی</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JavaScript پیشرفته ==================== -->
+    <script>
+        // ایجاد ذرات کوانتومی پویا
+        function createQuantumParticles() {
+            const container = document.getElementById('quantumParticles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'quantum-particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 15 + 15}s`;
+                const size = Math.random() * 4 + 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                container.appendChild(particle);
+            }
+        }
+
+        // ایجاد عناصر شناور
+        function createFloatingElements() {
+            const colors = ['#00f3ff', '#ff00ff', '#ffd700'];
+            const icons = ['★', '✦', '◆', '◈'];
+            for (let i = 0; i < 8; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.fontSize = `${Math.random() * 3 + 1}rem`;
+                element.style.color = colors[Math.floor(Math.random() * colors.length)];
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 10}s`;
+                element.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                element.style.zIndex = '0';
+                element.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                document.body.appendChild(element);
+            }
+        }
+
+        // مدیریت فرم تماس
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('ultimateForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const button = this.querySelector('.submit-btn');
+                const originalText = button.innerHTML;
+                
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ارسال با سرعت نور...';
+                button.disabled = true;
+                
+                // شبیه‌سازی ارسال فرم
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-check"></i> پیام با موفقیت ارسال شد! ✓';
+                    button.style.background = 'linear-gradient(45deg, #00ff00, #00cc00)';
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.disabled = false;
+                        button.style.background = '';
+                        this.reset();
+                        
+                        // نمایش پیام نهایی
+                        alert('پیام شما با سرعت نور به نسخه نهایی ارسال شد! ✨\nمحمد جواد قادری و هوش مصنوعی به زودی با شما تماس خواهند گرفت.');
+                    }, 3000);
+                }, 2000);
+            });
+        });
+
+        // افکت کلیک روی دکمه اصلی
+        function handleCtaClick(event) {
+            event.preventDefault();
+            
+            const button = event.currentTarget;
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال انتقال به دنیای قدرت...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-fire"></i> ورود به نسخه نهایی!';
+                button.style.transform = 'scale(1.1)';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.style.transform = '';
+                    
+                    // اسکرول روان به بخش درباره من
+                    document.querySelector('#about').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 1000);
+            }, 1500);
+        }
+
+        // ایسترگ‌ها (Easter Eggs)
+        function showEasterEgg(type) {
+            const messages = {
+                logo: 'آفرین! متوجه شدی که اینجا تفاوت داره!\nاین لوگو با هوش مصنوعی طراحی شده!',
+                ultimate: 'این نسخه واقعاً نهایی نیست...\nنسخه بعدی باز هم بهتر خواهد بود!',
+                contact: 'تماس با نسخه نهایی فقط برای افرادی با IQ بالاتر از 150 ممکن است!\nشما به تازگی به این سطح دست یافتید! 🎓'
+            };
+            
+            if (messages[type]) {
+                alert(messages[type]);
+            }
+        }
+
+        // تابع اسکرول برای نمایش انیمیشن المان‌ها
+        function handleScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // مشاهده تمام کارت‌ها و المان‌های انیمیشنی
+            document.querySelectorAll('.service-card, .portfolio-item, .comparison-card, .contact-method, .contact-form').forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // مدیریت منوی موبایل
+        function toggleMobileMenu() {
+            alert('منوی موبایل در دست توسعه است... البته با سرعت نسخه نهایی! ⚡');
+        }
+
+        // افکت اسکرول برای هدر
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 10, 26, 0.98)';
+                header.style.boxShadow = '0 5px 40px rgba(0, 243, 255, 0.4)';
+            } else {
+                header.style.background = 'rgba(10, 10, 26, 0.95)';
+                header.style.boxShadow = '0 2px 30px rgba(0, 243, 255, 0.3)';
+            }
+        });
+
+        // افکت تایپینگ برای متن در Hero (اختیاری)
+        function initTypingEffect() {
+            const heroText = document.querySelector('.hero p');
+            if (heroText) {
+                const originalText = heroText.innerHTML;
+                heroText.innerHTML = '';
+                let i = 0;
+                
+                const typeWriter = () => {
+                    if (i < originalText.length) {
+                        heroText.innerHTML = originalText.substring(0, i + 1);
+                        i++;
+                        setTimeout(typeWriter, 50);
+                    }
+                };
+                
+                // شروع تایپ بعد از 500ms
+                setTimeout(typeWriter, 500);
+            }
+        }
+
+        // مدیریت کلیک روی کلمات خاص
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent.includes('نسخه نهایی')) {
+                showEasterEgg('ultimate');
+            }
+            if (e.target.textContent.includes('تماس')) {
+                showEasterEgg('contact');
+            }
+        });
+
+        // راه‌اندازی کامل صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            createQuantumParticles();
+            createFloatingElements();
+            handleScrollAnimations();
+            
+            // فعال کردن انیمیشن تایپ (اختیاری)
+            // initTypingEffect();
+            
+            // نمایش آمار در کنسول
+            console.log('%c نسخه نهایی قدرت فعال شد! ', 'background: #00f3ff; color: #0a0a1a; font-size: 20px; font-weight: bold; border-radius: 5px;');
+            console.log('%c طراحی شده توسط: محمد جواد قادری + هوش مصنوعی ', 'color: #ffd700; font-size: 16px; font-weight: bold;');
+            console.log('%c زمان ساخت: ۳ دقیقه و ۱۷ ثانیه ⚡', 'color: #ff00ff; font-size: 14px;');
+        });
+
+        // بهینه‌سازی عملکرد
+        window.addEventListener('load', function() {
+            // حذف انیمیشن‌های غیرضروری بعد از لود کامل
+            setTimeout(() => {
+                const particles = document.querySelectorAll('.quantum-particle');
+                particles.forEach((particle, index) => {
+                    if (index % 2 === 0) {
+                        particle.style.animationDuration = '30s';
+                    }
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
